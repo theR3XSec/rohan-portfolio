@@ -15,6 +15,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="features.css">
+  <script>
+    /* Apply the saved or linked Red/Blue team view before first paint (e.g. ?team=red). */
+    try {
+      var rkTeam = new URLSearchParams(location.search).get('team') || localStorage.getItem('rk-portfolio-team');
+      if (rkTeam === 'red' || rkTeam === 'blue') document.documentElement.setAttribute('data-team', rkTeam);
+    } catch (e) { /* storage may be unavailable */ }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,6 +35,7 @@
   }
   </script>
   <script src="script.js" defer></script>
+  <script src="features.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +54,11 @@
           <a href="#credentials">Credentials</a>
         </nav>
         <div class="nav-actions">
+          <div class="team-switch" role="group" aria-label="Highlight my red team or blue team experience">
+            <button type="button" class="team-btn team-btn-red" data-team-set="red" aria-pressed="false" title="Red team view: offensive security first"><span class="team-dot" aria-hidden="true"></span>RED</button>
+            <button type="button" class="team-btn team-btn-blue" data-team-set="blue" aria-pressed="false" title="Blue team view: detection and response first"><span class="team-dot" aria-hidden="true"></span>BLUE</button>
+          </div>
+          <a class="nav-cv" href="assets/Rohan_Kardile_CV.pdf" download="Rohan_Kardile_CV.pdf">CV <span aria-hidden="true">↓</span></a>
           <button class="theme-button" id="theme-button" type="button" aria-label="Switch to light theme" title="Toggle appearance">
             <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.8 8.8 0 0 1 8.6 3.8a8.9 8.9 0 1 0 11.6 11.6Z"/></svg>
             <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -62,15 +76,22 @@
         <div class="hero-aura" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="signal-dot"></span> SECURITY-MINDED. SYSTEMS-PROVEN.</div>
-            <h1 id="hero-title">Securing systems.<br><span class="gradient-ink">Breaking assumptions.</span></h1>
-            <p class="hero-description">I'm <strong>Rohan Kardile</strong>, a cybersecurity professional bringing offensive security thinking together with hands-on enterprise IT and security operations experience.</p>
+            <div class="eyebrow"><span class="signal-dot"></span> <span data-team-text data-text-red="RED TEAM VIEW · OFFENSIVE SECURITY FIRST" data-text-blue="BLUE TEAM VIEW · DETECTION &amp; RESPONSE FIRST">SECURITY-MINDED. SYSTEMS-PROVEN.</span></div>
+            <h1 id="hero-title">Securing systems.<br><span class="gradient-ink" data-team-text data-text-red="Breaking in. Legally." data-text-blue="Spotting the breach.">Breaking assumptions.</span></h1>
+            <p class="hero-description" data-team-text
+               data-text-red="I'm &lt;strong&gt;Rohan Kardile&lt;/strong&gt;, a penetration tester (CRTP, PNPT, PJPT) who attacks Active Directory, web applications and internal networks, and who knows how real enterprises run because I administer one every day."
+               data-text-blue="I'm &lt;strong&gt;Rohan Kardile&lt;/strong&gt;, a security analyst with SOC and SIEM experience: triaging alerts, investigating phishing and tuning detections to cut false positives by 30%, backed by hands-on enterprise systems administration.">I'm <strong>Rohan Kardile</strong>, a cybersecurity professional bringing offensive security thinking together with hands-on enterprise IT and security operations experience.</p>
             <div class="hero-tags" aria-label="Areas of focus">
-              <span>Penetration Testing</span><span>Security Engineering</span><span>Active Directory</span><span>Detection &amp; Response</span>
+              <span data-side="red">Penetration Testing</span><span data-side="blue">Security Engineering</span><span data-side="red">Active Directory</span><span data-side="blue">Detection &amp; Response</span>
+            </div>
+            <div class="side-picker" role="group" aria-label="Choose which side of my experience to highlight">
+              <span class="side-picker-label">CHOOSE YOUR SIDE</span>
+              <button type="button" class="side-btn side-btn-red" data-team-set="red" aria-pressed="false"><span class="team-dot" aria-hidden="true"></span>Red team <small>offensive</small></button>
+              <button type="button" class="side-btn side-btn-blue" data-team-set="blue" aria-pressed="false"><span class="team-dot" aria-hidden="true"></span>Blue team <small>defensive</small></button>
             </div>
             <div class="hero-buttons">
               <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
+              <a class="button button-secondary" href="assets/Rohan_Kardile_CV.pdf" download="Rohan_Kardile_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
             </div>
             <div class="hero-social">
               <span>FIND ME ON</span>
@@ -79,28 +100,34 @@
               <a href="https://therexsec.medium.com/" target="_blank" rel="noopener noreferrer">Medium <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="hero-art" aria-label="Graphic showing the security workflow: discover, validate, document, remediate">
+          <div class="hero-art">
             <div class="art-grid" aria-hidden="true"></div>
             <div class="art-cross cross-1" aria-hidden="true">+</div>
             <div class="art-cross cross-2" aria-hidden="true">+</div>
             <div class="hero-orbit orbit-one" aria-hidden="true"></div>
             <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-            <div class="process-console">
+            <section class="process-console terminal" data-terminal aria-label="Interactive terminal: explore this portfolio by typing commands">
               <div class="console-top">
-                <span class="console-label"><span class="console-cube">▣</span> SECURITY WORKFLOW <span class="console-v">/ 01</span></span>
+                <span class="console-label"><span class="console-cube">▣</span> GUEST@R3XSEC <span class="console-v">/ ~</span></span>
                 <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               </div>
-              <div class="console-content">
-                <div class="console-heading"><span class="slash">//</span> FROM FINDING TO FIX</div>
-                <div class="console-process">
-                  <div><span class="node">01</span><span class="process-label">Discover</span><span class="process-dash"></span><span class="process-status">SCOPE</span></div>
-                  <div><span class="node">02</span><span class="process-label">Validate</span><span class="process-dash"></span><span class="process-status">TEST</span></div>
-                  <div><span class="node">03</span><span class="process-label">Document</span><span class="process-dash"></span><span class="process-status">REPORT</span></div>
-                  <div><span class="node">04</span><span class="process-label">Remediate</span><span class="process-dash"></span><span class="process-status">IMPROVE</span></div>
-                </div>
-                <div class="console-bottom"><span><span class="pulse-symbol">●</span> CONTINUOUS IMPROVEMENT</span><span>R3X / SEC</span></div>
+              <div class="term-screen">
+                <div class="term-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+                <form class="term-form" autocomplete="off">
+                  <label class="term-prompt" for="term-input">guest@r3xsec:~$</label>
+                  <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="go" aria-describedby="term-hint">
+                </form>
               </div>
-            </div>
+              <div class="term-chips" role="group" aria-label="Quick commands">
+                <button type="button" data-cmd="help">help</button>
+                <button type="button" data-cmd="whoami">whoami</button>
+                <button type="button" data-cmd="nmap rohan">nmap rohan</button>
+                <button type="button" data-cmd="ls projects">ls projects</button>
+                <button type="button" data-cmd="cv">cv</button>
+                <button type="button" data-cmd="sudo hire rohan" class="term-chip-hot">sudo hire rohan</button>
+              </div>
+              <p id="term-hint" class="sr-only">Type a command such as help, whoami or cv and press Enter, or use the quick command buttons.</p>
+            </section>
             <div class="art-sticker sticker-top"><span class="sticker-icon">◎</span><span>OFFENSE<br><strong>MEETS DEFENSE</strong></span></div>
             <div class="art-sticker sticker-bottom"><span class="signal-bar"></span><span>DESIGN. TEST. HARDEN.</span></div>
           </div>
@@ -118,19 +145,19 @@
             <p>Security is strongest when you understand how systems are built, how they fail, and how to make them resilient.</p>
           </div>
           <div class="about-grid">
-            <article class="specialty-card" data-reveal>
+            <article class="specialty-card" data-reveal data-side="red">
               <div class="card-top"><span class="card-no">01 / OFFENSIVE</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="4"/><path d="M16 2v6m0 16v6M2 16h6m16 0h6"/></svg></div>
               <h3>Think like an attacker.</h3>
               <p>Find and validate weaknesses in web applications, Windows environments, and Active Directory. Translate technical findings into meaningful remediation.</p>
               <div class="card-footer">ASSESS · VALIDATE · REPORT</div>
             </article>
-            <article class="specialty-card" data-reveal>
+            <article class="specialty-card" data-reveal data-side="blue">
               <div class="card-top"><span class="card-no">02 / DEFENSIVE</span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 11 4v8c0 7-4.6 11.7-11 14C9.6 26.7 5 22 5 15V7l11-4Z"/><path d="m11.5 16 3 3 6-6"/></svg></div>
               <h3>Detect what matters.</h3>
               <p>Investigate alerts, analyze events, and improve visibility using SIEM tooling, endpoint telemetry, and practical incident-response workflows.</p>
               <div class="card-footer">MONITOR · TRIAGE · RESPOND</div>
             </article>
-            <article class="specialty-card" data-reveal>
+            <article class="specialty-card" data-reveal data-side="red blue">
               <div class="card-top"><span class="card-no">03 / OPERATIONS</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="8" rx="2"/><rect x="5" y="19" width="22" height="8" rx="2"/><path d="M9 9h1m-1 14h1m5-10v6m4-6v6"/></svg></div>
               <h3>Know the infrastructure.</h3>
               <p>Support enterprise Windows environments, identity, endpoint management, patching, Microsoft 365, and operational reliability.</p>
@@ -150,25 +177,75 @@
             </div>
             <p>From hands-on penetration testing and security monitoring to supporting business-critical infrastructure.</p>
           </div>
+          <div class="career-path" data-career-path>
+            <div class="cp-head">
+              <span><strong>// ATTACK PATH</strong> &nbsp;CAREER → NEXT ROLE</span>
+              <span class="cp-hint">CLICK A NODE TO JUMP TO IT</span>
+            </div>
+            <ol class="cp-graph" aria-label="Career path, oldest to newest">
+              <li class="cp-node cp-user" data-side="blue">
+                <button type="button" data-target="exp-soc">
+                  <span class="cp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+                  <span class="cp-text"><span class="cp-role">SOC Analyst</span><span class="cp-meta">2019 – 2020 · Supersapiens</span></span>
+                </button>
+              </li>
+              <li class="cp-edge" style="--i:0"><span class="cp-edge-label">EscalatedTo</span><span class="cp-line" aria-hidden="true"></span></li>
+              <li class="cp-node cp-user" data-side="blue">
+                <button type="button" data-target="exp-seceng">
+                  <span class="cp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+                  <span class="cp-text"><span class="cp-role">Security Engineer</span><span class="cp-meta">2020 – 2021 · Supersapiens</span></span>
+                </button>
+              </li>
+              <li class="cp-edge" style="--i:1"><span class="cp-edge-label">UpskilledVia</span><span class="cp-line" aria-hidden="true"></span></li>
+              <li class="cp-node cp-group" data-side="red blue">
+                <button type="button" data-target="credentials">
+                  <span class="cp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16.2" cy="9" r="2.7"/><path d="M2 20c0-3.6 2.9-5.8 6.5-5.8S15 16.4 15 20z"/><path d="M14.6 14.6c.5-.2 1-.3 1.6-.3 3.2 0 5.8 1.9 5.8 5.7h-5.3c0-2.2-.8-4-2.1-5.4z"/></svg></span>
+                  <span class="cp-text"><span class="cp-role">MSc Cyber Security</span><span class="cp-meta">2021 – 2022 · Greenwich</span></span>
+                </button>
+              </li>
+              <li class="cp-edge" style="--i:2"><span class="cp-edge-label">PivotedTo</span><span class="cp-line" aria-hidden="true"></span></li>
+              <li class="cp-node cp-user" data-side="red">
+                <button type="button" data-target="exp-pentest">
+                  <span class="cp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+                  <span class="cp-text"><span class="cp-role">Jr. Penetration Tester</span><span class="cp-meta">2022 – 2023 · VFS Global</span></span>
+                </button>
+              </li>
+              <li class="cp-edge" style="--i:3"><span class="cp-edge-label">AdminTo</span><span class="cp-line" aria-hidden="true"></span></li>
+              <li class="cp-node cp-computer" data-side="red blue">
+                <button type="button" data-target="exp-sysadmin">
+                  <span class="cp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 14.5z"/><path d="M9 17h6l1 3H8z"/></svg></span>
+                  <span class="cp-text"><span class="cp-role">Systems Administrator</span><span class="cp-meta">2023 – now · Acora</span></span>
+                </button>
+              </li>
+              <li class="cp-edge cp-edge-next" style="--i:4"><span class="cp-edge-label">NextHop</span><span class="cp-line" aria-hidden="true"></span></li>
+              <li class="cp-node cp-domain cp-target" data-side="red blue">
+                <button type="button" data-target="contact">
+                  <span class="cp-icon" aria-hidden="true"><svg class="cp-stroke" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg></span>
+                  <span class="cp-text"><span class="cp-role">Your team?</span><span class="cp-meta cp-hv">◆ HIGH VALUE TARGET</span></span>
+                </button>
+              </li>
+            </ol>
+            <div class="cp-foot"><span>PATH FOUND · 5 HOPS · 2019 → NOW</span><span>NODE TYPES: USER · GROUP · COMPUTER · DOMAIN</span></div>
+          </div>
           <div class="experience-list">
-            <article class="exp-item" data-reveal>
+            <article class="exp-item" id="exp-sysadmin" data-reveal data-side="red blue">
               <div class="exp-date"><span class="exp-current-dot"></span> JUL 2023 — PRESENT</div>
-              <div class="exp-main"><div class="exp-role-head"><h3>Systems Administrator</h3><span class="exp-role-type">CURRENT ROLE</span></div><p class="exp-employer">Acora - IT, Cyber &amp; AI <span>·</span> London, UK</p><p class="exp-description">Manage Windows Server, Active Directory, Group Policy, Microsoft 365, permissions, endpoints, and infrastructure operations. Troubleshoot incidents and support patching, deployments, EDR, and connectivity.</p><div class="exp-tags"><span>Active Directory</span><span>Microsoft 365</span><span>Windows Server</span><span>Endpoint Security</span></div></div>
+              <div class="exp-main"><div class="exp-role-head"><h3>Systems Administrator</h3><span class="exp-role-type">CURRENT ROLE</span><span class="match-tag" aria-hidden="true"></span></div><p class="exp-employer">Acora - IT, Cyber &amp; AI <span>·</span> London, UK</p><p class="exp-description">Manage Windows Server, Active Directory, Group Policy, Microsoft 365, permissions, endpoints, and infrastructure operations. Troubleshoot incidents and support patching, deployments, EDR, and connectivity.</p><div class="exp-tags"><span>Active Directory</span><span>Microsoft 365</span><span>Windows Server</span><span>Endpoint Security</span></div></div>
               <span class="exp-index" aria-hidden="true">01</span>
             </article>
-            <article class="exp-item" data-reveal>
+            <article class="exp-item" id="exp-pentest" data-reveal data-side="red">
               <div class="exp-date">NOV 2022 — JUL 2023</div>
-              <div class="exp-main"><div class="exp-role-head"><h3>Junior Penetration Tester</h3></div><p class="exp-employer">VFS Global <span>·</span> London, UK</p><p class="exp-description">Contributed to vulnerability assessments of client-facing systems, collaborated on remediation guidance, and helped identify a serious configuration weakness with potential remote-code-execution impact.</p><div class="exp-tags"><span>Vulnerability Assessment</span><span>Security Reporting</span><span>Web Security</span><span>Virtual Labs</span></div></div>
+              <div class="exp-main"><div class="exp-role-head"><h3>Junior Penetration Tester</h3><span class="match-tag" aria-hidden="true"></span></div><p class="exp-employer">VFS Global <span>·</span> London, UK</p><p class="exp-description">Contributed to vulnerability assessments of client-facing systems, collaborated on remediation guidance, and helped identify a serious configuration weakness with potential remote-code-execution impact.</p><div class="exp-tags"><span>Vulnerability Assessment</span><span>Security Reporting</span><span>Web Security</span><span>Virtual Labs</span></div></div>
               <span class="exp-index" aria-hidden="true">02</span>
             </article>
-            <article class="exp-item" data-reveal>
+            <article class="exp-item" id="exp-seceng" data-reveal data-side="blue">
               <div class="exp-date">JUN 2020 — AUG 2021</div>
-              <div class="exp-main"><div class="exp-role-head"><h3>Security Engineer</h3></div><p class="exp-employer">Supersapiens DevLabs Pvt. Ltd. <span>·</span> Pune, India</p><p class="exp-description">Triaged SIEM alerts, reviewed logs and threat indicators, investigated phishing and malware, and supported incident escalation. Improved detection quality through SIEM-rule tuning.</p><div class="exp-tags"><span>Splunk / QRadar</span><span>Incident Triage</span><span>Phishing Analysis</span><span>SIEM Tuning</span></div><p class="exp-highlight"><span aria-hidden="true">↗</span> CV-reported result: 30% fewer false positives after SIEM tuning.</p></div>
+              <div class="exp-main"><div class="exp-role-head"><h3>Security Engineer</h3><span class="match-tag" aria-hidden="true"></span></div><p class="exp-employer">Supersapiens DevLabs Pvt. Ltd. <span>·</span> Pune, India</p><p class="exp-description">Triaged SIEM alerts, reviewed logs and threat indicators, investigated phishing and malware, and supported incident escalation. Improved detection quality through SIEM-rule tuning.</p><div class="exp-tags"><span>Splunk / QRadar</span><span>Incident Triage</span><span>Phishing Analysis</span><span>SIEM Tuning</span></div><p class="exp-highlight"><span aria-hidden="true">↗</span> CV-reported result: 30% fewer false positives after SIEM tuning.</p></div>
               <span class="exp-index" aria-hidden="true">03</span>
             </article>
-            <article class="exp-item" data-reveal>
+            <article class="exp-item" id="exp-soc" data-reveal data-side="blue">
               <div class="exp-date">MAR 2019 — MAY 2020</div>
-              <div class="exp-main"><div class="exp-role-head"><h3>SOC Analyst</h3></div><p class="exp-employer">Supersapiens DevLabs Pvt. Ltd. <span>·</span> Pune, India</p><p class="exp-description">Monitored and investigated security events and alerts, escalating confirmed incidents for response. Managed endpoint protections, supported vulnerability remediation, and contributed to security policy and user-awareness efforts.</p><div class="exp-tags"><span>Security Monitoring</span><span>Event Investigation</span><span>Endpoint Protection</span><span>Vulnerability Management</span></div><p class="exp-highlight"><span aria-hidden="true">↗</span> CV-reported result: helped drive patching across 200+ endpoints.</p></div>
+              <div class="exp-main"><div class="exp-role-head"><h3>SOC Analyst</h3><span class="match-tag" aria-hidden="true"></span></div><p class="exp-employer">Supersapiens DevLabs Pvt. Ltd. <span>·</span> Pune, India</p><p class="exp-description">Monitored and investigated security events and alerts, escalating confirmed incidents for response. Managed endpoint protections, supported vulnerability remediation, and contributed to security policy and user-awareness efforts.</p><div class="exp-tags"><span>Security Monitoring</span><span>Event Investigation</span><span>Endpoint Protection</span><span>Vulnerability Management</span></div><p class="exp-highlight"><span aria-hidden="true">↗</span> CV-reported result: helped drive patching across 200+ endpoints.</p></div>
               <span class="exp-index" aria-hidden="true">04</span>
             </article>
           </div>
@@ -228,10 +305,10 @@
         <div class="container skills-layout">
           <div class="skills-intro"><div class="section-kicker"><span>04</span> / TOOLKIT</div><h2 id="skills-title">The tools behind <em>the work.</em></h2><p>A practical mix of offensive security tools, defensive telemetry, and the platforms that keep real infrastructure running.</p><div class="skills-aside"><span class="angle-shape" aria-hidden="true">⌁</span><span>THE RIGHT TOOL.<br>THE RIGHT CONTEXT.</span></div></div>
           <div class="skills-groups">
-            <div class="skill-group" data-reveal><div class="skill-group-title"><span>01</span><h3>Offensive security</h3></div><div class="skill-pills"><span>Burp Suite</span><span>Nmap</span><span>Metasploit</span><span>Gobuster</span><span>SQLmap</span><span>OWASP ZAP</span><span>Active Directory Testing</span></div></div>
-            <div class="skill-group" data-reveal><div class="skill-group-title"><span>02</span><h3>Detection &amp; analysis</h3></div><div class="skill-pills"><span>Splunk</span><span>QRadar</span><span>Wireshark</span><span>Wazuh</span><span>Suricata</span><span>Sysmon</span><span>ELK Stack</span><span>VirusTotal</span><span>ANY.RUN</span></div></div>
-            <div class="skill-group" data-reveal><div class="skill-group-title"><span>03</span><h3>Infrastructure &amp; platforms</h3></div><div class="skill-pills"><span>Windows Server</span><span>Active Directory</span><span>Group Policy</span><span>Microsoft 365</span><span>DNS / DHCP</span><span>VPN</span><span>Endpoint Security</span><span>Linux</span></div></div>
-            <div class="skill-group" data-reveal><div class="skill-group-title"><span>04</span><h3>Methods &amp; scripting</h3></div><div class="skill-pills"><span>Python (foundational)</span><span>Bash (foundational)</span><span>OWASP Top 10</span><span>Vulnerability Reporting</span><span>Incident Triage</span><span>Risk Communication</span></div></div>
+            <div class="skill-group" data-reveal data-side="red"><div class="skill-group-title"><span>01</span><h3>Offensive security</h3></div><div class="skill-pills"><span>Burp Suite</span><span>Nmap</span><span>Metasploit</span><span>Gobuster</span><span>SQLmap</span><span>OWASP ZAP</span><span>Active Directory Testing</span></div></div>
+            <div class="skill-group" data-reveal data-side="blue"><div class="skill-group-title"><span>02</span><h3>Detection &amp; analysis</h3></div><div class="skill-pills"><span>Splunk</span><span>QRadar</span><span>Wireshark</span><span>Wazuh</span><span>Suricata</span><span>Sysmon</span><span>ELK Stack</span><span>VirusTotal</span><span>ANY.RUN</span></div></div>
+            <div class="skill-group" data-reveal data-side="red blue"><div class="skill-group-title"><span>03</span><h3>Infrastructure &amp; platforms</h3></div><div class="skill-pills"><span>Windows Server</span><span>Active Directory</span><span>Group Policy</span><span>Microsoft 365</span><span>DNS / DHCP</span><span>VPN</span><span>Endpoint Security</span><span>Linux</span></div></div>
+            <div class="skill-group" data-reveal data-side="red blue"><div class="skill-group-title"><span>04</span><h3>Methods &amp; scripting</h3></div><div class="skill-pills"><span>Python (foundational)</span><span>Bash (foundational)</span><span>OWASP Top 10</span><span>Vulnerability Reporting</span><span>Incident Triage</span><span>Risk Communication</span></div></div>
           </div>
         </div>
       </section>
@@ -259,12 +336,13 @@
             <div class="section-kicker"><span>06</span> / CONTACT</div>
             <h2 id="contact-title">Let's make systems <em>more secure.</em></h2>
             <p>Interested in discussing penetration testing, security engineering, or infrastructure security? I’d like to hear from you.</p>
-            <div class="contact-actions"><a class="button button-primary" href="mailto:ronkardile123@gmail.com?subject=Portfolio%20enquiry">Get in touch <span aria-hidden="true">↗</span></a><button class="copy-button" id="copy-email" type="button" aria-label="Copy email address"><span aria-hidden="true">⧉</span> <span id="copy-label">Copy email</span></button></div>
+            <div class="contact-actions"><a class="button button-primary" href="mailto:ronkardile123@gmail.com?subject=Portfolio%20enquiry">Get in touch <span aria-hidden="true">↗</span></a><button class="copy-button" id="copy-email" type="button" aria-label="Copy email address"><span aria-hidden="true">⧉</span> <span id="copy-label">Copy email</span></button><a class="copy-button" href="assets/Rohan_Kardile_CV.pdf" download="Rohan_Kardile_CV.pdf"><span aria-hidden="true">↓</span> Download CV</a></div>
             <div class="contact-bottom"><a href="https://www.linkedin.com/in/therexsec/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://therexsec.medium.com/" target="_blank" rel="noopener noreferrer">MEDIUM ↗</a><span>ROHAN KARDILE / SECURITY &amp; SYSTEMS</span></div>
           </div>
         </div>
       </section>
     </main>
+    <div class="sr-only" id="team-status" aria-live="polite"></div>
     <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#top">R3X</a><span>© <span id="current-year">2026</span> Rohan Kardile. Built with care, no tracking scripts.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   </div>
 </body>
